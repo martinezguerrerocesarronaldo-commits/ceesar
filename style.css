@@ -1,0 +1,327 @@
+/* ====== GENERAL ====== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
+    transition:0.5s;
+    background:linear-gradient(180deg,#2ea0ff,#6fd6ff);
+}
+
+/* ====== FONDOS ====== */
+
+body.clear{
+    background:linear-gradient(180deg,#2ea0ff,#6fd6ff);
+}
+
+body.clouds{
+    background:linear-gradient(180deg,#64748b,#94a3b8);
+}
+
+body.rain{
+    background:linear-gradient(180deg,#334155,#0f172a);
+}
+
+body.snow{
+    background:linear-gradient(180deg,#94a3b8,#e2e8f0);
+}
+
+body.thunder{
+    background:linear-gradient(180deg,#111827,#000000);
+}
+
+body.night{
+    background:linear-gradient(180deg,#020617,#0f172a);
+}
+
+/* ====== CONTENEDOR ====== */
+
+.app{
+    max-width:430px;
+    margin:auto;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+/* ====== TITULO ====== */
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+/* ====== BUSCADOR ====== */
+
+.search{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.search input{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:18px;
+    font-size:16px;
+    outline:none;
+}
+
+.search button{
+    padding:14px 18px;
+    border:none;
+    border-radius:18px;
+    background:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ====== TARJETAS ====== */
+
+.card,
+.forecast,
+.favorites,
+.alerts{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:28px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* ====== CLIMA PRINCIPAL ====== */
+
+#cityName{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.temp{
+    font-size:72px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+#desc{
+    text-transform:capitalize;
+    opacity:0.9;
+}
+
+/* ====== BLOQUES DE INFORMACION ====== */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.grid div{
+    background:rgba(255,255,255,0.12);
+    border-radius:22px;
+    padding:16px;
+    min-height:90px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.grid span{
+    font-size:13px;
+    opacity:0.8;
+}
+
+.grid strong{
+    font-size:22px;
+}
+
+/* ====== AMANECER Y ATARDECER ====== */
+
+.sun{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:18px;
+}
+
+.sun div{
+    background:rgba(255,255,255,0.12);
+    padding:16px;
+    border-radius:22px;
+    text-align:center;
+    font-size:18px;
+}
+
+/* ====== CONSEJOS ====== */
+
+.advice{
+    margin-top:18px;
+    background:rgba(255,255,255,0.12);
+    padding:18px;
+    border-radius:22px;
+    font-size:15px;
+    line-height:1.4;
+}
+
+/* ====== PRONOSTICO ====== */
+
+.day{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.12);
+    padding:16px;
+    border-radius:22px;
+    margin-top:12px;
+    transition:0.2s;
+}
+
+.day:hover{
+    transform:scale(1.02);
+}
+
+/* ====== FAVORITOS ====== */
+
+#favList{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:12px;
+}
+
+.fav-btn{
+    padding:10px 14px;
+    border:none;
+    border-radius:14px;
+    background:rgba(255,255,255,0.18);
+    color:white;
+    cursor:pointer;
+}
+
+/* ====== ALERTAS ====== */
+
+#alerts{
+    margin-top:10px;
+    background:rgba(255,255,255,0.12);
+    padding:16px;
+    border-radius:22px;
+}
+
+/* ====== ANIMACIONES ====== */
+
+#weather-animation{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.cloud,.drop,.flake,.star,.flash{
+    position:absolute;
+}
+
+.cloud{
+    width:140px;
+    height:55px;
+    background:rgba(255,255,255,0.35);
+    border-radius:50px;
+    animation:float 20s linear infinite;
+}
+
+.drop{
+    width:2px;
+    height:18px;
+    background:rgba(255,255,255,0.8);
+    animation:fall 1s linear infinite;
+}
+
+.flake{
+    font-size:18px;
+    animation:snow 6s linear infinite;
+}
+
+.star{
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+}
+
+.flash{
+    inset:0;
+    background:white;
+    opacity:0;
+    animation:flash 5s infinite;
+}
+
+/* ====== KEYFRAMES ====== */
+
+@keyframes float{
+    from{
+        transform:translateX(-160px);
+    }
+    to{
+        transform:translateX(110vw);
+    }
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-20px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+@keyframes snow{
+    from{
+        transform:translateY(-20px) translateX(0);
+    }
+    to{
+        transform:translateY(110vh) translateX(30px);
+    }
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:0.3;
+    }
+}
+
+@keyframes flash{
+    0%,95%,100%{
+        opacity:0;
+    }
+    96%{
+        opacity:0.6;
+    }
+    98%{
+        opacity:1;
+    }
+}
+
+/* ====== RESPONSIVE ====== */
+
+@media (max-width:480px){
+
+    .temp{
+        font-size:64px;
+    }
+
+    .grid strong{
+        font-size:20px;
+    }
+}

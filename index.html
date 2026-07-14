@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyPulse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="clear">
+<div id="weather-animation"></div>
+
+<div class="app">
+  <h1>🌤️ SkyPulse</h1>
+
+  <div class="search">
+    <input id="city" placeholder="Buscar ciudad">
+
+    <button id="searchBtn">
+        🔍
+        Buscar
+    </button>
+
+    <button  type="button" onclick="obtenerUbicacion()">
+        📍
+        Ubicacion
+    </button>
+    <button id="voiceBtn" class="voice-btn">
+      🔊
+      Escuchar clima
+    </button>
+</div>
+
+  <div class="card">
+    <h2 id="cityName">Ciudad</h2>
+    <div class="temp" id="temp">--°C</div>
+    <div id="desc">Esperando búsqueda...</div>
+
+    <div class="grid">
+      <div><span>Sensación</span><strong id="feels">--°C</strong></div>
+      <div><span>Humedad</span><strong id="humidity">--%</strong></div>
+      <div><span>Viento</span><strong id="wind">-- km/h</strong></div>
+      <div><span>AQI</span><strong id="aqi">--</strong></div>
+    </div>
+
+    <div class="sun">
+      <div>🌅 <span id="sunrise">--:--</span></div>
+      <div>🌇 <span id="sunset">--:--</span></div>
+    </div>
+
+    <div class="advice" id="advice">Busca una ciudad para ver recomendaciones.</div>
+  </div>
+
+  <div class="favorites">
+    <h3>❤️ Favoritos</h3>
+    <div id="favList"></div>
+  </div>
+
+  <div class="forecast">
+    <h3>📅 Pronóstico de 5 días</h3>
+    <div id="forecastList"></div>
+  </div>
+
+  <div class="alerts">
+    <h3>🔔 Alertas</h3>
+    <div id="alerts">Sin alertas.</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
